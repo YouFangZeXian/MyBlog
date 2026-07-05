@@ -1,0 +1,121 @@
+<!-- 扉页内容片段 -->
+<th:block th:fragment="index_content">
+<style>
+    .animated-title {
+        opacity: 0;
+        animation: fadeInUp 1s ease-out forwards;
+    }
+
+    .animated-subtitle {
+        opacity: 0;
+        animation: fadeInUp 1s ease-out forwards 0.6s;
+    }
+
+    .animated-description {
+        opacity: 0;
+        animation: fadeInUp 1s ease-out forwards 1.2s;
+    }
+
+    main[role="main-home-wrapper"] article[role="pge-title-content"] header h2.animated-title span {
+        display: inline-block !important;
+        padding-bottom: 0 !important;
+        margin-right: 5px;
+    }
+
+    .animated-title span {
+        display: inline-block !important;
+        opacity: 0;
+        animation: fadeInUp 1s ease-out forwards;
+    }
+
+    .animated-subtitle span {
+        display: inline-block !important;
+        opacity: 0;
+        animation: fadeInRight 1s ease-out forwards;
+    }
+
+    .animated-description span {
+        display: inline-block !important;
+        opacity: 0;
+        animation: fadeInLeft 1s ease-out forwards;
+    }
+
+    .animated-title span:nth-child(1) { animation-delay: 0.1s; }
+    .animated-title span:nth-child(2) { animation-delay: 0.2s; }
+    .animated-title span:nth-child(3) { animation-delay: 0.3s; }
+    .animated-title span:nth-child(4) { animation-delay: 0.4s; }
+    .animated-title span:nth-child(5) { animation-delay: 0.5s; }
+
+    .animated-subtitle span:nth-child(1) { animation-delay: 0.7s; }
+    .animated-subtitle span:nth-child(2) { animation-delay: 0.8s; }
+    .animated-subtitle span:nth-child(3) { animation-delay: 0.9s; }
+
+    .animated-description span {
+        animation-delay: calc(var(--index) * 0.1s + 1.3s);
+    }
+</style>
+
+<main role="main-home-wrapper" class="container">
+    <div class="row">
+        <section class="col-xs-12 col-sm-6 col-md-6 col-lg-6 ">
+            <article role="pge-title-content">
+                <header>
+                    <h2 class="animated-title"><span>A</span><span>l</span><span>v</span><span>i</span><span>n</span></h2>
+                    <h3 class="animated-subtitle"><span>一</span><span>个</span><span>人.</span></h3>
+                </header>
+                <p class="animated-description">
+                    <span>你</span><span>想</span><span>了</span><span>解</span><span>关</span><span>于</span><span>怎</span><span>样</span><span>的</span><span>我.</span>
+                </p>
+            </article>
+        </section>
+        <th:block th:each="archive,archiveStat : ${archives.list}">
+            <th:block th:if="${archiveStat.index == 1}">
+                <section class="col-xs-12 col-sm-6 col-md-6 col-lg-6 grid">
+                    <figure class="effect-oscar"> <img th:src="${commons.show_thumb(archive.content)}" alt="" class="img-responsive"/>
+                        <figcaption>
+                            <h2><th:block th:text="${archive.title}" ></th:block></h2>
+                            <p><th:block th:utext="${commons.fmtdate_en(archive.created)}"></th:block></p>
+                            <a th:href="${commons.photoPermalink(archive.cid)}">View more</a> </figcaption>
+                    </figure>
+                </section>
+            </th:block>
+        </th:block>
+
+        <div class="clearfix"></div>
+        <section class="col-xs-12 col-sm-6 col-md-6 col-lg-6 grid">
+            <ul class="grid-lod effect-2" id="grid">
+                <th:block th:each="archive,archiveStat : ${archives.list}">
+                    <th:block th:if="${archiveStat.index != 1 && archiveStat.index % 2 == 0}">
+                        <li>
+                            <figure class="effect-oscar"> <img th:src="${commons.show_thumb(archive.content)}" alt="" class="img-responsive"/>
+                                <figcaption>
+                                    <h2><th:block th:text="${archive.title}" ></th:block></h2>
+                                    <p><th:block th:utext="${commons.fmtdate_en(archive.created)}"></th:block></p>
+                                    <a th:href="${commons.photoPermalink(archive.cid)}">View more</a> </figcaption>
+                            </figure>
+                        </li>
+                    </th:block>
+                </th:block>
+            </ul>
+        </section>
+
+        <section class="col-xs-12 col-sm-6 col-md-6 col-lg-6 grid">
+            <ul class="grid-lod effect-2" id="grid">
+                <th:block th:each="archive,archiveStat : ${archives.list}">
+                    <th:block th:if="${archiveStat.index != 1 && archiveStat.index % 2 != 0}">
+                        <li>
+                            <figure class="effect-oscar"> <img th:src="${commons.show_thumb(archive.content)}" alt="" class="img-responsive"/>
+                                <figcaption>
+                                    <h2><th:block th:text="${archive.title}" ></th:block></h2>
+                                    <p><th:block th:utext="${commons.fmtdate_en(archive.created)}"></th:block></p>
+                                    <a th:href="${commons.photoPermalink(archive.cid)}">View more</a> </figcaption>
+                            </figure>
+                        </li>
+                    </th:block>
+                </th:block>
+            </ul>
+        </section>
+        <div class="clearfix"></div>
+    </div>
+</main>
+</th:block>

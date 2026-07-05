@@ -1,0 +1,466 @@
+<!DOCTYPE HTML>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="site/head::head(${commons.site_title()},${commons.google_site_verification()}, ${commons.baidu_site_verification()})"></head>
+
+<style>
+    :root {
+        --font-primary: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+        --font-size-h1: clamp(32px, 5vw, 72px);
+        --font-size-h2: clamp(24px, 4vw, 48px);
+        --font-size-h3: clamp(20px, 3vw, 32px);
+        --font-size-h4: clamp(16px, 2.5vw, 24px);
+        --font-size-body: clamp(14px, 1.5vw, 18px);
+        --font-size-small: clamp(12px, 1.2vw, 14px);
+        --container-padding: clamp(16px, 4vw, 48px);
+        --container-max-width: 1400px;
+        --touch-target: 44px;
+        --color-primary: #0071e3;
+        --color-secondary: #00a0f0;
+        --color-text: #1d1d1f;
+        --color-text-secondary: #86868b;
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 18px;
+        --radius-xl: 24px;
+    }
+
+    body {
+        font-family: var(--font-primary);
+        font-size: var(--font-size-body);
+        line-height: 1.6;
+        color: var(--color-text);
+    }
+
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInLeft {
+        from { opacity: 0; transform: translateX(-30px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes fadeInRight {
+        from { opacity: 0; transform: translateX(30px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes breathe {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.05); opacity: 0.85; }
+    }
+
+    @keyframes progressLoad {
+        0% { width: 0%; }
+        100% { width: 60%; }
+    }
+
+    main[role="main-home-wrapper"] {
+        padding: 0 var(--container-padding);
+        padding-bottom: clamp(60px, 8vw, 100px);
+    }
+
+    main[role="main-home-wrapper"] article[role="pge-title-content"] {
+        padding-left: 0;
+    }
+
+    main[role="main-home-wrapper"] article[role="pge-title-content"] header {
+        padding-top: clamp(40px, 6vw, 80px);
+        padding-bottom: clamp(16px, 2vw, 24px);
+    }
+
+    main[role="main-home-wrapper"] article[role="pge-title-content"] header h2 {
+        font-size: var(--font-size-h1);
+        font-weight: 700;
+        color: var(--color-text);
+        font-family: 'Segoe Script', 'Dancing Script', 'Pacifico', cursive, sans-serif;
+        line-height: 1.1;
+    }
+
+    main[role="main-home-wrapper"] article[role="pge-title-content"] header h3 {
+        font-size: clamp(18px, 2.5vw, 28px);
+        font-weight: 600;
+        color: rgba(0, 0, 0, 0.6);
+        font-family: var(--font-primary);
+        margin-top: clamp(20px, 3vw, 32px);
+    }
+
+    main[role="main-home-wrapper"] article[role="pge-title-content"] p {
+        font-size: var(--font-size-body);
+        line-height: 1.6;
+        color: var(--color-text-secondary);
+        font-family: var(--font-primary);
+        margin-top: clamp(20px, 3vw, 32px);
+    }
+
+    .animated-title {
+        opacity: 0;
+        animation: fadeInUp 1s ease-out forwards;
+    }
+
+    .animated-subtitle {
+        opacity: 0;
+        animation: fadeInUp 1s ease-out forwards 0.6s;
+    }
+
+    .animated-description {
+        opacity: 0;
+        animation: fadeInUp 1s ease-out forwards 1.2s;
+    }
+
+    main[role="main-home-wrapper"] article[role="pge-title-content"] header h2.animated-title span {
+        display: inline-block !important;
+        padding-bottom: 0 !important;
+        margin-right: 5px;
+    }
+
+    .animated-title span, .animated-subtitle span, .animated-description span {
+        display: inline-block !important;
+        opacity: 0;
+        animation: fadeInUp 1s ease-out forwards;
+    }
+
+    .animated-description span {
+        animation-name: fadeInLeft;
+    }
+
+    .animated-title span:nth-child(1) { animation-delay: 0.1s; }
+    .animated-title span:nth-child(2) { animation-delay: 0.2s; }
+    .animated-title span:nth-child(3) { animation-delay: 0.3s; }
+    .animated-title span:nth-child(4) { animation-delay: 0.4s; }
+    .animated-title span:nth-child(5) { animation-delay: 0.5s; }
+    .animated-title span:nth-child(6) { animation-delay: 0.55s; }
+
+    .animated-subtitle span:nth-child(1) { animation-delay: 0.6s; }
+    .animated-subtitle span:nth-child(2) { animation-delay: 0.65s; }
+    .animated-subtitle span:nth-child(3) { animation-delay: 0.7s; }
+    .animated-subtitle span:nth-child(4) { animation-delay: 0.75s; }
+    .animated-subtitle span:nth-child(5) { animation-delay: 0.8s; }
+    .animated-subtitle span:nth-child(6) { animation-delay: 0.85s; }
+    .animated-subtitle span:nth-child(7) { animation-delay: 0.9s; }
+    .animated-subtitle span:nth-child(8) { animation-delay: 0.95s; }
+    .animated-subtitle span:nth-child(9) { animation-delay: 1.0s; }
+    .animated-subtitle span:nth-child(10) { animation-delay: 1.05s; }
+    .animated-subtitle span:nth-child(11) { animation-delay: 1.1s; }
+    .animated-subtitle span:nth-child(12) { animation-delay: 1.15s; }
+    .animated-subtitle span:nth-child(13) { animation-delay: 1.2s; }
+    .animated-subtitle span:nth-child(14) { animation-delay: 1.25s; }
+    .animated-subtitle span:nth-child(15) { animation-delay: 1.3s; }
+
+    .animated-description span {
+        animation-delay: calc(var(--index) * 0.1s + 1.3s);
+    }
+
+    /* Bento Box Layout */
+    .bento-section {
+        padding: clamp(30px, 4vw, 60px) 0;
+        max-width: var(--container-max-width);
+        margin: 0 auto;
+        padding-left: var(--container-padding);
+        padding-right: var(--container-padding);
+    }
+
+    .bento-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: auto;
+        gap: clamp(16px, 2vw, 24px);
+    }
+
+    .bento-card {
+        background: #f5f5f7;
+        border-radius: var(--radius-xl);
+        padding: clamp(20px, 2.5vw, 32px);
+        opacity: 0;
+        animation: fadeInUp 0.8s ease-out forwards;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        min-height: var(--touch-target);
+        min-width: var(--touch-target);
+    }
+
+    .bento-card:hover {
+        transform: translateY(-4px) scale(1.01);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .bento-card:active {
+        transform: scale(0.98);
+        transition: transform 0.1s ease;
+    }
+
+    .bento-card-large {
+        grid-column: span 2;
+        display: flex;
+        gap: clamp(24px, 3vw, 48px);
+        align-items: center;
+        position: relative;
+    }
+
+    .bento-card-medium {
+        grid-column: span 1;
+        position: relative;
+    }
+
+    .bento-card-small {
+        grid-column: span 1;
+        position: relative;
+    }
+
+    .bento-card-large .bento-text {
+        flex: 1;
+    }
+
+    .bento-card-large .bento-visual {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: clamp(120px, 15vw, 200px);
+    }
+
+    .bento-tag {
+        position: absolute;
+        top: clamp(8px, 1vw, 14px);
+        left: 50%;
+        transform: translateX(-50%);
+        background: linear-gradient(135deg, #00b4ff, #0080ff);
+        color: white;
+        padding: clamp(4px, 0.5vw, 8px) clamp(10px, 1.2vw, 14px);
+        border-radius: 20px;
+        font-size: var(--font-size-small);
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .bento-tag.orange {
+        background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+    }
+
+    .bento-tag.teal {
+        background: linear-gradient(135deg, #4ECDC4, #45B7D1);
+    }
+
+    .bento-title {
+        font-size: clamp(16px, 1.8vw, 22px);
+        font-weight: 700;
+        color: var(--color-text);
+        margin-bottom: clamp(8px, 1vw, 14px);
+        line-height: 1.4;
+        font-family: var(--font-primary);
+    }
+
+    .bento-desc {
+        font-size: var(--font-size-body);
+        color: var(--color-text-secondary);
+        line-height: 1.7;
+        margin: 0;
+        font-family: var(--font-primary);
+    }
+
+    .glow-orb {
+        width: clamp(100px, 12vw, 160px);
+        height: clamp(100px, 12vw, 160px);
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 30%, rgba(0, 180, 255, 0.8), rgba(0, 120, 200, 0.4) 50%, rgba(0, 80, 160, 0.1) 70%, transparent 100%);
+        box-shadow: 0 0 60px rgba(0, 180, 255, 0.5), 0 0 100px rgba(0, 180, 255, 0.3), 0 0 140px rgba(0, 180, 255, 0.1);
+        animation: breathe 3s ease-in-out infinite;
+        position: relative;
+    }
+
+    .glow-orb::before {
+        content: '';
+        position: absolute;
+        top: 20%;
+        left: 20%;
+        width: 30%;
+        height: 30%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.8), transparent 70%);
+        border-radius: 50%;
+    }
+
+    .progress-bar {
+        width: 100%;
+        height: clamp(14px, 1.5vw, 20px);
+        background: #e0e0e0;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-top: clamp(12px, 1.5vw, 18px);
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #00b4ff, #00d4ff);
+        border-radius: 10px;
+        animation: progressLoad 2s ease-out forwards;
+        position: relative;
+    }
+
+    .progress-fill::after {
+        content: '60% 进度已同步';
+        position: absolute;
+        right: clamp(10px, 1.5vw, 20px);
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: clamp(10px, 1vw, 12px);
+        color: #666;
+        white-space: nowrap;
+        font-weight: 500;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+        .bento-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .bento-card-large {
+            grid-column: span 1;
+            flex-direction: column;
+        }
+
+        .bento-card-large .bento-visual {
+            min-height: clamp(100px, 25vw, 160px);
+        }
+
+        .bento-card, .bento-card-medium, .bento-card-small {
+            grid-column: span 1;
+        }
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+        .bento-card:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .bento-card:active {
+            transform: scale(0.98);
+        }
+    }
+</style>
+
+<body>
+    <a href="/about" class="nav-btn nav-btn-right" title="前往关于页面" id="nav-btn-right"></a>
+    <a href="/" class="nav-btn nav-btn-left" title="返回扉页" id="nav-btn-left" style="display:none;"></a>
+
+    <div th:replace="site/header::header"></div>
+
+    <div id="main-content">
+        <main role="main-home-wrapper" class="container">
+            <div class="row">
+                <section class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                    <article role="pge-title-content">
+                        <header>
+                            <h2 class="animated-title"><span>A</span><span>l</span><span>v</span><span>i</span><span>n</span><span>.</span></h2>
+                            <h3 class="animated-subtitle" style="color: rgba(0, 0, 0, 0.6);"><span>一</span><span>个</span><span>致</span><span>力</span><span>于</span><span>让</span><span>技</span><span>术</span><span>更</span><span>有</span><span>温</span><span>度</span><span>的</span><span>人</span><span>。</span></h3>
+                        </header>
+                        <p class="animated-description">
+                            <span>你</span><span>想</span><span>了</span><span>解</span><span>关</span><span>于</span><span>怎</span><span>样</span><span>的</span><span>我</span><span>.</span>
+                        </p>
+                    </article>
+                </section>
+                <th:block th:each="archive,archiveStat : ${archives.list}">
+                    <th:block th:if="${archiveStat.index == 1}">
+                        <section class="col-xs-12 col-sm-6 col-md-6 col-lg-6 grid">
+                            <figure class="effect-oscar"> <img th:src="${commons.show_thumb(archive.content)}" alt="" class="img-responsive"/>
+                                <figcaption>
+                                    <h2><th:block th:text="${archive.title}" ></th:block></h2>
+                                    <p><th:block th:utext="${commons.fmtdate_en(archive.created)}"></th:block></p>
+                                    <a th:href="${commons.photoPermalink(archive.cid)}">View more</a> </figcaption>
+                            </figure>
+                        </section>
+                    </th:block>
+                </th:block>
+
+                <div class="clearfix"></div>
+                <section class="col-xs-12 col-sm-6 col-md-6 col-lg-6 grid">
+                    <ul class="grid-lod effect-2" id="grid">
+                        <th:block th:each="archive,archiveStat : ${archives.list}">
+                            <th:block th:if="${archiveStat.index != 1 && archiveStat.index % 2 == 0}">
+                                <li>
+                                    <figure class="effect-oscar"> <img th:src="${commons.show_thumb(archive.content)}" alt="" class="img-responsive"/>
+                                        <figcaption>
+                                            <h2><th:block th:text="${archive.title}" ></th:block></h2>
+                                            <p><th:block th:utext="${commons.fmtdate_en(archive.created)}"></th:block></p>
+                                            <a th:href="${commons.photoPermalink(archive.cid)}">View more</a> </figcaption>
+                                    </figure>
+                                </li>
+                            </th:block>
+                        </th:block>
+                    </ul>
+                </section>
+
+                <section class="col-xs-12 col-sm-6 col-md-6 col-lg-6 grid">
+                    <ul class="grid-lod effect-2" id="grid">
+                        <th:block th:each="archive,archiveStat : ${archives.list}">
+                            <th:block th:if="${archiveStat.index != 1 && archiveStat.index % 2 != 0}">
+                                <li>
+                                    <figure class="effect-oscar"> <img th:src="${commons.show_thumb(archive.content)}" alt="" class="img-responsive"/>
+                                        <figcaption>
+                                            <h2><th:block th:text="${archive.title}" ></th:block></h2>
+                                            <p><th:block th:utext="${commons.fmtdate_en(archive.created)}"></th:block></p>
+                                            <a th:href="${commons.photoPermalink(archive.cid)}">View more</a> </figcaption>
+                                    </figure>
+                                </li>
+                            </th:block>
+                        </th:block>
+                    </ul>
+                </section>
+                <div class="clearfix"></div>
+
+                <!-- Bento Box Section -->
+                <div class="bento-section">
+                    <div class="bento-grid">
+                        <!-- 大卡片 - 核心哲学 -->
+                        <div class="bento-card bento-card-large" style="animation-delay: 0.2s;">
+                            <div class="bento-tag">The Intersection</div>
+                            <div class="bento-text">
+                                <h3 class="bento-title">技术，应当是有温度的。</h3>
+                                <p class="bento-desc">在试驾特斯拉与蔚来的过程中，我深刻感受到"冰冷科技"与"温暖服务"的鸿沟。我追求的不仅是代码的优雅实现，更是像 Apple 一样，在解决陌生来电焦虑等复杂问题时，始终将"人的感受"置于首位。</p>
+                            </div>
+                            <div class="bento-visual">
+                                <div class="glow-orb"></div>
+                            </div>
+                        </div>
+
+                        <!-- 中卡片 - 行动准则 -->
+                        <div class="bento-card bento-card-medium" style="animation-delay: 0.3s;">
+                            <div class="bento-tag orange">Methodology</div>
+                            <h3 class="bento-title">60分进度，80分响应。</h3>
+                            <p class="bento-desc">我摒弃了拖延式的完美主义，践行"即时反馈"习惯。在维护 50 余台电竞终端时，我学会在任务进行到 60% 时便同步进展，确保用户的情绪危机在技术修复前得到优先安抚。</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill"></div>
+                            </div>
+                        </div>
+
+                        <!-- 中卡片 - 好奇心与逻辑 -->
+                        <div class="bento-card bento-card-medium" style="animation-delay: 0.4s;">
+                            <div class="bento-tag teal">Curiosity</div>
+                            <h3 class="bento-title">每一项功能的背后，都有更优雅的解法。</h3>
+                            <p class="bento-desc">极强的好奇心驱动我去探究算力逻辑与 UI/UX 深度体验。我不满足于"差不多"的宣讲，而是通过跨越职责边界的思考，为不同背景的用户提供精准的技术布道。</p>
+                        </div>
+
+                        <!-- 小卡片 - DRI 责任制 -->
+                        <div class="bento-card bento-card-small" style="animation-delay: 0.5s;">
+                            <div class="bento-tag orange">Responsibility</div>
+                            <h3 class="bento-title">我是 DRI，我对结果负责。</h3>
+                            <p class="bento-desc">无论是个人零售项目的商业闭环，还是VR校园活动的动线引导，我始终以"直接责任人 (DRI)"的姿态挺身而出。对结果负责，拒绝"人多就乱"的平庸，力求在每一次流转中做到零事故。</p>
+                        </div>
+
+                        <!-- 小卡片 - 包容性设计 -->
+                        <div class="bento-card bento-card-small" style="animation-delay: 0.6s;">
+                            <div class="bento-tag teal">Empathy</div>
+                            <h3 class="bento-title">包容不同，是为了更好的共鸣。</h3>
+                            <p class="bento-desc">在快节奏的协作中，我致力于包容不同成员间的差异，通过同理心与跨团队沟通达成共识。我深信多元化的视角能带来极致的用户体验，让每一位参与者都感受到归属感。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div th:replace="site/footer::footer(${commons.site_title()},${commons.site_record()},${commons.site_url()})"></div>
+
+</body>
+</html>

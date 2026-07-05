@@ -1,0 +1,58 @@
+<!-- 关于页面内容片段 -->
+<th:block th:fragment="about_content">
+<style>
+    .hello-title {
+        opacity: 0;
+        animation: fadeInUp 1s ease-out forwards;
+    }
+
+    .hello-title span {
+        display: inline-block !important;
+        opacity: 0;
+        animation: fadeInUp 1s ease-out forwards;
+    }
+
+    .hello-title { animation-delay: 0.4s; }
+    .hello-title span:nth-child(1) { animation-delay: 0.4s; }
+    .hello-title span:nth-child(2) { animation-delay: 0.4s; }
+    .hello-title span:nth-child(3) { animation-delay: 0.4s; }
+    .hello-title span:nth-child(4) { animation-delay: 0.4s; }
+
+    .genius-description {
+        opacity: 0;
+        animation: fadeInLeft 1s ease-out forwards;
+        animation-delay: 0.6s;
+    }
+
+    .about-content p {
+        opacity: 0;
+        animation: fadeInUp 0.8s ease-out forwards;
+        animation-delay: 0.8s;
+    }
+    .about-content p:nth-child(2) { animation-delay: 0.8s; }
+</style>
+
+<main role="main-inner-wrapper" class="container">
+    <div class="row">
+        <section class="col-xs-12 col-sm-6 col-md-6 col-lg-6 ">
+            <article role="pge-title-content">
+                <header>
+                    <h2 class="hello-title"><span>你</span><span>好</span><span>！</span> <span class="alvin-subtitle">我是Alvin.</span></h2>
+                </header>
+                <p class="genius-description">探索者，实践者，未来的 Genius</p>
+            </article>
+        </section>
+
+        <section class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+            <article class="about-content">
+                <p>我目前是一名软件工程专业的学生，但我对科技的热爱远不止于代码。我更倾向于将自己定义为一个"技术与人之间的桥梁"。</p>
+                <p>在我的博客里，你会看到我对前沿技术的拆解、对系统底层逻辑的钻研，以及我对如何通过卓越的服务提升用户体验的思考。</p>
+            </article>
+        </section>
+
+        <div class="clearfix"></div>
+
+
+    </div>
+</main>
+</th:block>

@@ -1,0 +1,436 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="site/head::head(${commons.site_title()},${commons.google_site_verification()}, ${commons.baidu_site_verification()})"></head>
+
+<style>
+    :root {
+        --font-primary: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+        --font-size-h1: clamp(32px, 5vw, 72px);
+        --font-size-h2: clamp(24px, 4vw, 48px);
+        --font-size-h3: clamp(20px, 3vw, 32px);
+        --font-size-h4: clamp(16px, 2.5vw, 24px);
+        --font-size-body: clamp(14px, 1.5vw, 18px);
+        --font-size-small: clamp(12px, 1.2vw, 14px);
+        --container-padding: clamp(16px, 4vw, 48px);
+        --container-max-width: 1200px;
+        --touch-target: 44px;
+        --color-primary: #0071e3;
+        --color-secondary: #00a0f0;
+        --color-text: #1d1d1f;
+        --color-text-secondary: #86868b;
+        --color-bg-search: rgba(255, 255, 255, 0.85);
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 18px;
+        --radius-xl: 24px;
+        --radius-full: 9999px;
+    }
+
+    body {
+        font-family: var(--font-primary);
+        font-size: var(--font-size-body);
+        line-height: 1.6;
+        color: var(--color-text);
+        background-color: #fafafa;
+    }
+
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInLeft {
+        from { opacity: 0; transform: translateX(-30px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes fadeInRight {
+        from { opacity: 0; transform: translateX(30px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+
+    .blog-header {
+        padding: clamp(40px, 6vw, 80px) var(--container-padding);
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: clamp(20px, 4vw, 40px);
+        max-width: var(--container-max-width);
+        margin: 0 auto;
+    }
+
+    .blog-title-section {
+        flex: 1;
+        min-width: 280px;
+    }
+
+    .blog-title {
+        opacity: 0;
+        animation: fadeInUp 1s ease-out forwards;
+        font-size: var(--font-size-h1);
+        font-weight: 700;
+        font-family: var(--font-primary);
+        margin-bottom: clamp(12px, 2vw, 24px);
+        letter-spacing: 3px;
+        color: #00b4ff;
+    }
+
+    .blog-title span {
+        display: inline-block !important;
+        opacity: 0;
+        animation: fadeInUp 1s ease-out forwards;
+        font-size: inherit;
+    }
+
+    .blog-title { animation-delay: 0.4s; }
+    .blog-title span:nth-child(1) { animation-delay: 0.4s; }
+    .blog-title span:nth-child(2) { animation-delay: 0.4s; }
+
+    .blog-subtitle {
+        opacity: 0;
+        animation: fadeInUp 1s ease-out forwards;
+        animation-delay: 0.6s;
+        font-size: var(--font-size-h3);
+        font-weight: 600;
+        font-family: var(--font-primary);
+        color: var(--color-text-secondary);
+        margin-bottom: clamp(16px, 2vw, 32px);
+    }
+
+    .blog-subtitle span {
+        display: inline-block !important;
+        opacity: 0;
+        animation: fadeInUp 1s ease-out forwards;
+    }
+
+    .blog-subtitle span:nth-child(1) { animation-delay: 0.6s; }
+    .blog-subtitle span:nth-child(2) { animation-delay: 0.65s; }
+    .blog-subtitle span:nth-child(3) { animation-delay: 0.7s; }
+    .blog-subtitle span:nth-child(4) { animation-delay: 0.75s; }
+
+    .blog-description {
+        opacity: 0;
+        animation: fadeInUp 1s ease-out forwards;
+        animation-delay: 0.8s;
+        font-size: var(--font-size-body);
+        color: var(--color-text-secondary);
+        max-width: 500px;
+        line-height: 1.7;
+    }
+
+    .search-container {
+        flex-shrink: 0;
+        opacity: 0;
+        animation: fadeInRight 1s ease-out forwards 0.5s;
+    }
+
+    .search-box {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .search-input {
+        width: clamp(200px, 30vw, 320px);
+        height: clamp(44px, 6vw, 52px);
+        padding: 0 clamp(16px, 2vw, 24px) 0 clamp(48px, 5vw, 56px);
+        font-size: var(--font-size-body);
+        font-family: var(--font-primary);
+        border: none;
+        border-radius: var(--radius-full);
+        background: var(--color-bg-search);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1),
+                    0 4px 12px rgba(0, 0, 0, 0.05),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        color: var(--color-text);
+        transition: all 0.3s ease;
+        outline: none;
+    }
+
+    .search-input::placeholder {
+        color: #a1a1aa;
+        transition: opacity 0.3s ease;
+    }
+
+    .search-input:focus::placeholder {
+        opacity: 0;
+    }
+
+    .search-input:focus {
+        box-shadow: 0 1px 3px rgba(0, 113, 227, 0.2),
+                    0 4px 20px rgba(0, 113, 227, 0.15),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        transform: translateY(-1px);
+    }
+
+    .search-icon {
+        position: absolute;
+        left: clamp(14px, 2vw, 18px);
+        width: clamp(18px, 2.5vw, 22px);
+        height: clamp(18px, 2.5vw, 22px);
+        opacity: 0.5;
+        pointer-events: none;
+    }
+
+    .search-icon svg {
+        width: 100%;
+        height: 100%;
+        fill: var(--color-text-secondary);
+    }
+
+    .blog-posts {
+        padding: 0 var(--container-padding) clamp(60px, 8vw, 100px);
+        max-width: var(--container-max-width);
+        margin: 0 auto;
+    }
+
+    .posts-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: clamp(20px, 3vw, 32px);
+    }
+
+    .post-card {
+        position: relative;
+        background: white;
+        border-radius: var(--radius-xl);
+        overflow: hidden;
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+        transition: all 0.3s ease;
+        opacity: 0;
+        animation: fadeInUp 0.8s ease-out forwards;
+        cursor: pointer;
+        min-height: 280px;
+    }
+
+    .post-card:hover {
+        transform: translateY(-4px) scale(1.01);
+        box-shadow: 0 8px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .post-card:active {
+        transform: scale(0.99);
+    }
+
+    .post-image-wrapper {
+        position: relative;
+        width: 100%;
+        height: clamp(160px, 20vw, 200px);
+        overflow: hidden;
+    }
+
+    .post-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+
+    .post-card:hover .post-image {
+        transform: scale(1.05);
+    }
+
+    .post-date-badge {
+        position: absolute;
+        top: clamp(12px, 1.5vw, 16px);
+        left: clamp(12px, 1.5vw, 16px);
+        padding: clamp(6px, 1vw, 10px) clamp(12px, 1.5vw, 18px);
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: var(--radius-full);
+        font-size: var(--font-size-small);
+        font-weight: 500;
+        color: var(--color-text-secondary);
+        font-family: var(--font-primary);
+        letter-spacing: 0.5px;
+    }
+
+    .post-content {
+        padding: clamp(16px, 2vw, 24px);
+    }
+
+    .post-title {
+        font-size: clamp(16px, 2vw, 22px);
+        font-weight: 700;
+        color: var(--color-text);
+        font-family: var(--font-primary);
+        line-height: 1.4;
+        margin: 0 0 clamp(8px, 1vw, 12px) 0;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .post-excerpt {
+        font-size: var(--font-size-body);
+        color: var(--color-text-secondary);
+        font-family: var(--font-primary);
+        line-height: 1.6;
+        margin: 0;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .no-posts {
+        text-align: center;
+        padding: clamp(60px, 10vw, 100px) 0;
+        opacity: 0;
+        animation: fadeInUp 0.8s ease-out forwards;
+        grid-column: span 2;
+    }
+
+    .no-posts-icon {
+        width: clamp(80px, 12vw, 120px);
+        height: clamp(80px, 12vw, 120px);
+        margin: 0 auto clamp(24px, 4vw, 32px);
+        opacity: 0.3;
+    }
+
+    .no-posts-text {
+        font-size: var(--font-size-h4);
+        color: var(--color-text-secondary);
+        font-family: var(--font-primary);
+        font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+        .blog-header {
+            flex-direction: column;
+            align-items: stretch;
+            padding: clamp(30px, 5vw, 50px) clamp(16px, 4vw, 24px);
+        }
+
+        .blog-title-section {
+            min-width: auto;
+        }
+
+        .blog-title {
+            font-size: clamp(28px, 10vw, 44px);
+            margin-bottom: clamp(8px, 1.5vw, 16px);
+        }
+
+        .blog-subtitle {
+            font-size: clamp(16px, 4vw, 22px);
+            margin-bottom: clamp(12px, 2vw, 24px);
+        }
+
+        .blog-description {
+            font-size: clamp(14px, 3.5vw, 16px);
+        }
+
+        .search-container {
+            order: -1;
+        }
+
+        .search-input {
+            width: 100%;
+            max-width: none;
+        }
+
+        .posts-grid {
+            grid-template-columns: 1fr;
+            gap: clamp(16px, 2.5vw, 24px);
+        }
+
+        .post-card {
+            min-height: 240px;
+        }
+
+        .post-image-wrapper {
+            height: clamp(140px, 25vw, 180px);
+        }
+
+        .no-posts {
+            grid-column: span 1;
+        }
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+        .post-card:hover {
+            transform: none;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .post-card:active {
+            transform: scale(0.98);
+        }
+
+        .post-card:hover .post-image {
+            transform: none;
+        }
+    }
+</style>
+
+<body>
+    <a href="/about" class="nav-btn nav-btn-left" title="返回关于页面" id="nav-btn-left"></a>
+    <a href="/works" class="nav-btn nav-btn-right" title="前往作品页面" id="nav-btn-right"></a>
+
+    <div th:replace="site/header::header"></div>
+
+    <div id="main-content">
+        <div class="blog-header">
+            <div class="blog-title-section">
+                <h2 class="blog-title"><span>博</span><span>客</span></h2>
+                <h3 class="blog-subtitle"><span>来</span><span>自</span><span>于</span><span>我</span></h3>
+                <p class="blog-description">记录下过去与此时，分享我的学习经历、项目经历、个人思考等。</p>
+            </div>
+            
+            <div class="search-container">
+                <form action="/blog/search" method="get" class="search-box">
+                    <div class="search-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.35-4.35"/>
+                        </svg>
+                    </div>
+                    <input type="text" name="param" class="search-input" placeholder="搜点什么....." autocomplete="off"/>
+                </form>
+            </div>
+        </div>
+
+        <div class="blog-posts">
+            <div th:if="${articles != null and articles.list != null and !articles.list.isEmpty()}" class="posts-grid">
+                <th:block th:each="article, articleStat : ${articles.list}" th:if="${articleStat.index < 6}">
+                    <article class="post-card" th:style="animation-delay: ${0.2 + articleStat.index * 0.1}s;">
+                        <a th:href="${commons.blogPermalink(article.cid)}" style="text-decoration: none; color: inherit;">
+                            <div class="post-image-wrapper">
+                                <img th:src="${commons.show_thumb(article.content) ?: '/site/images/blog-images/blog-0.jpg'}" 
+                                     alt="${article.title}" 
+                                     class="post-image"/>
+                                <span class="post-date-badge" th:text="${commons.fmtdate_en(article.created)}"></span>
+                            </div>
+                            <div class="post-content">
+                                <h3 class="post-title" th:text="${article.title}"></h3>
+                                <p class="post-excerpt" th:text="${commons.excerpt(article.content, 100)}"></p>
+                            </div>
+                        </a>
+                    </article>
+                </th:block>
+            </div>
+            
+            <div th:else class="no-posts">
+                <div class="no-posts-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="16" y1="13" x2="8" y2="13"/>
+                        <line x1="16" y1="17" x2="8" y2="17"/>
+                        <polyline points="10 9 9 9 8 9"/>
+                    </svg>
+                </div>
+                <p class="no-posts-text">暂无博客文章</p>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="site/footer::footer(${commons.site_title()},${commons.site_record()},${commons.site_url()})"></div>
+
+</body>
+</html>

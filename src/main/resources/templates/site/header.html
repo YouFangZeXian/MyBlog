@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:fragment="header">
+<header role="header">
+    <div class="header-container">
+        <h1><a th:href="@{/}" title="My Site"><img th:src="@{/site/images/logo.svg}" style="width: 66px;" title="My Site" alt="My Site"/></a></h1>
+
+        <nav role="header-nav" class="navy">
+            <ul class="nav-list">
+                <li th:class="${active == 'work' ? 'nav-active':''}"><a th:href="@{/}" title="Work">扉页</a></li>
+                <li th:class="${active == 'about' ? 'nav-active':''}"><a th:href="@{/about}" title="About">关于</a></li>
+                <li th:class="${active == 'blog' ? 'nav-active':''}"><a th:href="@{/blog/index}" title="Blog">博客</a></li>
+                <li th:class="${active == 'works' ? 'nav-active':''}"><a th:href="@{/works}" title="Works">作品</a></li>
+            </ul>
+            <button id="menu-button" class="hamburger" aria-label="菜单">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </nav>
+    </div>
+</header>
+
+<style>
+    :root {
+        --header-height: 80px;
+        --tab-bar-height: 64px;
+        --touch-target: 44px;
+        --font-primary: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+        --color-primary: #00b4ff;
+        --color-text: #333;
+        --container-padding: clamp(20px, 5vw, 80px);
+    }
+
+    header[role="header"] {
+        padding: 0;
+        background-color: #fff;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .header-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 var(--container-padding);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: var(--header-height);
+    }
+
+    header[role="header"] h1 {
+        padding: 0;
+        margin: 0;
+        flex-shrink: 0;
+    }
+
+    header[role="header"] h1 > a {
+        max-width: 66px;
+        display: block;
+    }
+
+    header[role="header"] nav {
+        padding-top: 0;
+        transition: all 0.3s ease;
+    }
+
+    header[role="header"] nav ul {
+        display: flex;
+        align-items: center;
+        gap: clamp(16px, 3vw, 32px);
+        position: static;
+        z-index: 60;
+        text-align: center;
+        width: auto;
+        height: auto;
+        top: auto;
+        left: auto;
+        right: auto;
+        background-color: transparent;
+        padding: 0;
+        margin: 0;
+        padding-top: 0;
+    }
+
+    header[role="header"] nav ul > li {
+        font-weight: 600;
+        font-size: clamp(14px, 1.8vw, 16px);
+        display: inline-block;
+        font-family: var(--font-primary);
+    }
+
+    header[role="header"] nav ul > li > a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+        color: #404040;
+        padding: 8px 0;
+        min-height: var(--touch-target);
+        min-width: var(--touch-target);
+        transition: color 0.3s ease;
+    }
+
+    header[role="header"] nav ul > li:hover a,
+    header[role="header"] nav ul > li.nav-active a {
+        text-decoration: none;
+        color: var(--color-primary);
+    }
+
+    header[role="header"] nav #menu-button {
+        display: none;
+    }
+
+    /* Mobile Tab Bar - 默认在桌面端隐藏，移动端显示 */
+    .mobile-tab-bar {
+        display: none;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: var(--tab-bar-height);
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-top: 1px solid rgba(0,0,0,0.1);
+        z-index: 1000;
+        padding: 0 8px;
+        justify-content: space-around;
+        align-items: center;
+    }
+
+    /* 移动端显示底部导航栏 */
+    @media (max-width: 768px) {
+        .mobile-tab-bar {
+            display: flex;
+        }
+
+        #main-content {
+            padding-bottom: calc(var(--tab-bar-height) + 12px) !important;
+        }
+    }
+
+    .tab-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        color: #86868b;
+        min-width: var(--touch-target);
+        min-height: var(--touch-target);
+        padding: 8px 12px;
+        transition: color 0.3s ease, transform 0.2s ease;
+    }
+
+    .tab-item:active {
+        transform: scale(0.92);
+    }
+
+    .tab-item.active {
+        color: var(--color-primary);
+    }
+
+    .tab-item svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .tab-item span {
+        font-size: 10px;
+        font-family: var(--font-primary);
+        font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+        .header-container {
+            padding: 0 20px;
+        }
+
+        header[role="header"] nav ul {
+            display: none;
+            position: fixed;
+            z-index: 60;
+            text-align: center;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(255,255,255,0.98);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 0;
+            margin: 0;
+            padding-top: 100px;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 0;
+        }
+
+        header[role="header"] nav ul.open {
+            display: flex;
+        }
+
+        header[role="header"] nav ul > li {
+            font-weight: 700;
+            font-size: 28px;
+            display: block;
+            margin: 16px 0;
+        }
+
+        header[role="header"] nav ul > li > a {
+            display: block;
+            line-height: 1.4;
+            color: #404040;
+            padding: 12px 24px;
+            min-height: var(--touch-target);
+        }
+
+        .hamburger {
+            display: block;
+        }
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+        header[role="header"] nav ul > li > a:active {
+            color: var(--color-primary);
+        }
+    }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const hamburger = document.getElementById('menu-button');
+    const navList = document.querySelector('header[role="header"] nav ul');
+
+    if (hamburger && navList) {
+        hamburger.addEventListener('click', function() {
+            this.classList.toggle('open');
+
+            if (this.classList.contains('open')) {
+                // 打开菜单
+                navList.classList.add('open');
+                // 触发动画
+                void navList.offsetWidth; // 强制重绘
+            } else {
+                // 关闭菜单
+                navList.classList.add('nav-closing');
+                navList.classList.remove('open');
+
+                // 动画结束后移除关闭类
+                setTimeout(() => {
+                    navList.classList.remove('nav-closing');
+                }, 800);
+            }
+        });
+
+        // 点击导航链接后关闭菜单
+        const navLinks = navList.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    hamburger.classList.remove('open');
+                    navList.classList.add('nav-closing');
+                    navList.classList.remove('open');
+
+                    setTimeout(() => {
+                        navList.classList.remove('nav-closing');
+                    }, 800);
+                }
+            });
+        });
+    }
+});
+</script>
+</html>

@@ -1,0 +1,65 @@
+<!-- 博客页面内容片段 -->
+<th:block th:fragment="blog_content">
+<style>
+    .blog-title {
+        opacity: 0;
+        animation: fadeInUp 1s ease-out forwards;
+    }
+
+    .blog-title span {
+        display: inline-block !important;
+        opacity: 0;
+        animation: fadeInUp 1s ease-out forwards;
+    }
+
+    .blog-title { animation-delay: 0.4s; }
+    .blog-title span:nth-child(1) { animation-delay: 0.4s; }
+    .blog-title span:nth-child(2) { animation-delay: 0.4s; }
+    .blog-title span:nth-child(3) { animation-delay: 0.4s; }
+
+    .blog-subtitle {
+        opacity: 0;
+        animation: fadeInRight 1s ease-out forwards;
+        animation-delay: 0.6s;
+    }
+
+    .blog-content-item {
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeInUp 0.8s ease-out forwards;
+    }
+</style>
+
+<main role="main-inner-wrapper" class="container">
+    <div class="row">
+        <article role="pge-title-content" class="blog-header">
+            <header>
+                <h2 class="blog-title"><span>博</span><span>客</span></h2>
+                <p class="blog-subtitle">来自于我</p>
+            </header>
+        </article>
+
+        <section class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+            <th:block th:each="archive,archiveStat : ${archives.list}">
+                <article class="blog-content">
+                    <figure>
+                        <th:block th:if="${archive.thumbnail != '' and archive.thumbnail != null}">
+                            <img th:src="${archive.thumbnail}" alt="" class="img-responsive"/>
+                        </th:block>
+                        <th:block th:if="${archive.thumbnail == '' or archive.thumbnail == null}">
+                            <img th:src="@{/site/images/blog-images/image-1.jpg}" alt="" class="img-responsive"/>
+                        </th:block>
+                        <div class="post-date">
+                            <th:block th:text="${commons.fmtdate_en(archive.created)}"></th:block>
+                        </div>
+                    </figure>
+                    <article>
+                        <h3><a th:href="${commons.articlePermalink(archive.cid)}"><th:block th:text="${archive.title}"></th:block></a></h3>
+                        <p><th:block th:text="${commons.intToStr(archive.content)}"></th:block></p>
+                    </article>
+                </article>
+            </th:block>
+        </section>
+    </div>
+</main>
+</th:block>

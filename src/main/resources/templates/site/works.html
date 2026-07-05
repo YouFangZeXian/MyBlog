@@ -1,0 +1,433 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="site/head::head(${commons.site_title()},${commons.google_site_verification()}, ${commons.baidu_site_verification()})"></head>
+
+<style>
+    :root {
+        --font-primary: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+        --font-size-h1: clamp(32px, 5vw, 72px);
+        --font-size-h2: clamp(24px, 4vw, 48px);
+        --font-size-h3: clamp(20px, 3vw, 32px);
+        --font-size-h4: clamp(16px, 2.5vw, 24px);
+        --font-size-body: clamp(14px, 1.5vw, 18px);
+        --font-size-small: clamp(12px, 1.2vw, 14px);
+        --container-padding: clamp(16px, 4vw, 48px);
+        --container-max-width: 1200px;
+        --touch-target: 44px;
+        --color-primary: #0071e3;
+        --color-secondary: #00a0f0;
+        --color-text: #1d1d1f;
+        --color-text-secondary: #86868b;
+        --color-bg-search: rgba(255, 255, 255, 0.85);
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 18px;
+        --radius-xl: 24px;
+        --radius-full: 9999px;
+    }
+
+    body {
+        font-family: var(--font-primary);
+        font-size: var(--font-size-body);
+        line-height: 1.6;
+        color: var(--color-text);
+        background-color: #fafafa;
+    }
+
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInRight {
+        from { opacity: 0; transform: translateX(30px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+
+    .works-header {
+        padding: clamp(40px, 6vw, 80px) var(--container-padding);
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: clamp(20px, 4vw, 40px);
+        max-width: var(--container-max-width);
+        margin: 0 auto;
+    }
+
+    .works-title-section {
+        flex: 1;
+        min-width: 280px;
+    }
+
+    .works-title {
+        font-size: var(--font-size-h1);
+        font-weight: 800;
+        margin-bottom: clamp(12px, 2vw, 24px);
+        background: linear-gradient(135deg, #00b4ff, #0080ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-family: var(--font-primary);
+        opacity: 0;
+        animation: fadeInUp 1s ease-out forwards;
+        line-height: 1.1;
+        letter-spacing: 3px;
+    }
+
+    .works-subtitle {
+        font-size: var(--font-size-body);
+        color: var(--color-text-secondary);
+        font-weight: 400;
+        margin-bottom: clamp(16px, 2vw, 32px);
+        font-family: var(--font-primary);
+        opacity: 0;
+        animation: fadeInUp 1s ease-out forwards;
+        animation-delay: 0.6s;
+    }
+
+    .search-container {
+        flex-shrink: 0;
+        opacity: 0;
+        animation: fadeInRight 1s ease-out forwards 0.5s;
+    }
+
+    .search-box {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .search-input {
+        width: clamp(200px, 30vw, 320px);
+        height: clamp(44px, 6vw, 52px);
+        padding: 0 clamp(16px, 2vw, 24px) 0 clamp(48px, 5vw, 56px);
+        font-size: var(--font-size-body);
+        font-family: var(--font-primary);
+        border: none;
+        border-radius: var(--radius-full);
+        background: var(--color-bg-search);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1),
+                    0 4px 12px rgba(0, 0, 0, 0.05),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        color: var(--color-text);
+        transition: all 0.3s ease;
+        outline: none;
+    }
+
+    .search-input::placeholder {
+        color: #a1a1aa;
+        transition: opacity 0.3s ease;
+    }
+
+    .search-input:focus::placeholder {
+        opacity: 0;
+    }
+
+    .search-input:focus {
+        box-shadow: 0 1px 3px rgba(0, 113, 227, 0.2),
+                    0 4px 20px rgba(0, 113, 227, 0.15),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        transform: translateY(-1px);
+    }
+
+    .search-icon {
+        position: absolute;
+        left: clamp(14px, 2vw, 18px);
+        width: clamp(18px, 2.5vw, 22px);
+        height: clamp(18px, 2.5vw, 22px);
+        opacity: 0.5;
+        pointer-events: none;
+    }
+
+    .search-icon svg {
+        width: 100%;
+        height: 100%;
+        fill: var(--color-text-secondary);
+    }
+
+    .works-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: clamp(20px, 3vw, 32px);
+        padding: 0 var(--container-padding) clamp(60px, 8vw, 100px);
+        max-width: var(--container-max-width);
+        margin: 0 auto;
+    }
+
+    .works-card {
+        position: relative;
+        border-radius: var(--radius-xl);
+        overflow: hidden;
+        aspect-ratio: 16 / 10;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        opacity: 0;
+        animation: fadeInUp 0.8s ease-out forwards;
+        min-height: var(--touch-target);
+        min-width: var(--touch-target);
+        background: #1c1c1e;
+    }
+
+    .works-card:hover {
+        transform: translateY(-4px) scale(1.01);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .works-card:active {
+        transform: scale(0.99);
+    }
+
+    .works-card:hover .works-card-img {
+        transform: scale(1.05);
+    }
+
+    .works-card-img-wrapper {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .works-card-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+
+    .works-card-gradient {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 60%;
+        background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.5) 50%, transparent 100%);
+        pointer-events: none;
+    }
+
+    .works-card-date {
+        position: absolute;
+        top: clamp(12px, 1.5vw, 16px);
+        left: clamp(12px, 1.5vw, 16px);
+        padding: clamp(6px, 1vw, 10px) clamp(12px, 1.5vw, 18px);
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: var(--radius-full);
+        font-size: var(--font-size-small);
+        font-weight: 500;
+        color: var(--color-text-secondary);
+        font-family: var(--font-primary);
+        letter-spacing: 0.5px;
+        z-index: 3;
+    }
+
+    .works-card-content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        padding: clamp(16px, 2vw, 28px);
+        box-sizing: border-box;
+        z-index: 2;
+    }
+
+    .works-card-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: clamp(6px, 0.8vw, 10px);
+        margin-bottom: clamp(8px, 1vw, 14px);
+    }
+
+    .works-card-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: clamp(4px, 0.5vw, 8px) clamp(10px, 1.2vw, 16px);
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 20px;
+        font-size: var(--font-size-small);
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.95);
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        font-family: var(--font-primary);
+    }
+
+    .works-card-title {
+        font-size: clamp(16px, 2.5vw, 24px);
+        font-weight: 700;
+        color: #fff;
+        margin: 0;
+        line-height: 1.2;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+        font-family: var(--font-primary);
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .no-works {
+        text-align: center;
+        padding: clamp(60px, 10vw, 100px) 0;
+        opacity: 0;
+        animation: fadeInUp 0.8s ease-out forwards;
+        grid-column: span 2;
+    }
+
+    .no-works-icon {
+        width: clamp(80px, 12vw, 120px);
+        height: clamp(80px, 12vw, 120px);
+        margin: 0 auto clamp(24px, 4vw, 32px);
+        opacity: 0.3;
+    }
+
+    .no-works-text {
+        font-size: var(--font-size-h4);
+        color: var(--color-text-secondary);
+        font-family: var(--font-primary);
+        font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+        .works-header {
+            flex-direction: column;
+            align-items: stretch;
+            padding: clamp(30px, 5vw, 50px) clamp(16px, 4vw, 24px);
+        }
+
+        .works-title-section {
+            min-width: auto;
+        }
+
+        .works-title {
+            font-size: clamp(28px, 10vw, 44px);
+            margin-bottom: clamp(8px, 1.5vw, 16px);
+        }
+
+        .works-subtitle {
+            font-size: clamp(14px, 3.5vw, 18px);
+            margin-bottom: clamp(12px, 2vw, 24px);
+        }
+
+        .search-container {
+            order: -1;
+        }
+
+        .search-input {
+            width: 100%;
+            max-width: none;
+        }
+
+        .works-grid {
+            grid-template-columns: 1fr;
+            gap: clamp(16px, 2.5vw, 24px);
+            padding: 0 clamp(14px, 4vw, 20px) clamp(40px, 6vw, 60px);
+        }
+
+        .works-card {
+            border-radius: var(--radius-lg);
+            aspect-ratio: 16 / 9;
+        }
+
+        .works-card-content {
+            padding: clamp(14px, 3vw, 20px);
+        }
+
+        .works-card-title {
+            font-size: clamp(16px, 4.5vw, 22px);
+        }
+
+        .works-card-tag {
+            padding: clamp(3px, 0.8vw, 6px) clamp(8px, 2vw, 12px);
+            font-size: clamp(10px, 2.5vw, 12px);
+        }
+
+        .no-works {
+            grid-column: span 1;
+        }
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+        .works-card:hover {
+            transform: none;
+            box-shadow: none;
+        }
+        .works-card:active {
+            transform: scale(0.98);
+        }
+        .works-card:hover .works-card-img {
+            transform: none;
+        }
+    }
+</style>
+
+<body>
+    <a href="/blog/index" class="nav-btn nav-btn-left" title="返回博客页面" id="nav-btn-left"></a>
+    <a href="/" class="nav-btn nav-btn-right" title="前往扉页" id="nav-btn-right" style="display:none;"></a>
+
+    <div th:replace="site/header::header"></div>
+
+    <div id="main-content">
+        <div class="works-header">
+            <div class="works-title-section">
+                <h1 class="works-title">作品</h1>
+                <p class="works-subtitle">记录我的项目与创作</p>
+            </div>
+            
+            <div class="search-container">
+                <form action="/blog/search" method="get" class="search-box">
+                    <div class="search-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.35-4.35"/>
+                        </svg>
+                    </div>
+                    <input type="text" name="param" class="search-input" placeholder="搜点什么....." autocomplete="off"/>
+                </form>
+            </div>
+        </div>
+
+        <div th:if="${archives != null and archives.list != null and !archives.list.isEmpty()}" class="works-grid">
+            <th:block th:each="archive, archiveStat : ${archives.list}" th:if="${archiveStat.index < 6}">
+                <div class="works-card" th:style="animation-delay: ${0.2 + archiveStat.index * 0.1}s;" th:onclick="'javascript:window.location.href=\'' + ${commons.photoPermalink(archive.cid)} + '\''">
+                    <div class="works-card-img-wrapper">
+                        <img th:src="${commons.show_thumb(archive.content) ?: '/site/images/blog-images/blog-0.jpg'}" alt="${archive.title}" class="works-card-img"/>
+                    </div>
+                    <div class="works-card-gradient"></div>
+                    <span class="works-card-date" th:text="${commons.fmtdate_en(archive.created)}"></span>
+                    <div class="works-card-content">
+                        <div class="works-card-tags">
+                            <span class="works-card-tag">UI/UX</span>
+                            <span class="works-card-tag">Design</span>
+                        </div>
+                        <h3 class="works-card-title" th:text="${archive.title}"></h3>
+                    </div>
+                </div>
+            </th:block>
+        </div>
+
+        <div th:else class="no-works">
+            <div class="no-works-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                    <polyline points="21 15 16 10 5 21"/>
+                </svg>
+            </div>
+            <p class="no-works-text">暂无作品</p>
+        </div>
+    </div>
+
+    <div th:replace="site/footer::footer(${commons.site_title()},${commons.site_record()},${commons.site_url()})"></div>
+
+</body>
+</html>

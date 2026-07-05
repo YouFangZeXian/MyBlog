@@ -1,0 +1,442 @@
+<!DOCTYPE HTML>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="site/head::head(${commons.site_title()},${commons.google_site_verification()}, ${commons.baidu_site_verification()})"></head>
+
+<style>
+    :root {
+        --font-primary: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+        --color-primary: #00A6FF;
+        --color-text: #333;
+        --color-text-secondary: rgba(69, 69, 69, 0.8);
+        --container-padding: clamp(20px, 5vw, 80px);
+        --touch-target: 44px;
+        --font-size-h1: clamp(32px, 5vw, 46px);
+        --font-size-h2: clamp(24px, 3vw, 28px);
+        --font-size-body: clamp(16px, 2vw, 20px);
+        --font-size-small: clamp(12px, 1.5vw, 14px);
+        --radius-lg: clamp(12px, 2vw, 24px);
+        --radius-xl: clamp(16px, 3vw, 24px);
+    }
+
+    .hello-title {
+        opacity: 0;
+        animation: fadeInUp 1s ease-out forwards;
+        animation-delay: 0.5s;
+        font-size: 45px;
+        line-height: 1.2;
+        font-weight: 800;
+        margin-top: 25px;
+        margin-bottom: 25px;
+        color: var(--color-text);
+        font-family: var(--font-primary);
+        width: 323px;
+        height: 106px;
+    }
+
+    .hello-title .alvin-subtitle {
+        font-family: 'Segoe Script', 'Dancing Script', 'Pacifico', cursive, sans-serif;
+        color: var(--color-primary);
+    }
+
+    .hello-title span {
+        display: inline-block !important;
+        opacity: 0;
+        animation: fadeInUp 1s ease-out forwards;
+    }
+
+    .hello-title span:nth-child(1) { animation-delay: 0.5s; }
+    .hello-title span:nth-child(2) { animation-delay: 0.5s; }
+    .hello-title span:nth-child(3) { animation-delay: 0.5s; width: 35px; }
+    .hello-title span:nth-child(4) { animation-delay: 0.5s; }
+
+    .genius-description {
+        opacity: 0;
+        animation: fadeInUp 1s ease-out forwards;
+        animation-delay: 1.0s;
+        font-size: var(--font-size-body);
+        line-height: 1.6;
+        color: var(--color-text-secondary);
+        margin-bottom: -27px;
+        margin-top: -27px;
+    }
+
+    .code-purpose {
+        opacity: 0;
+        animation: fadeInUp 1s ease-out forwards;
+        animation-delay: 1.2s;
+        font-family: 'Courier New', monospace;
+        font-size: var(--font-size-small);
+        color: #666;
+        background-color: #f5f5f5;
+        padding: clamp(8px, 1vw, 12px);
+        border-radius: 6px;
+        display: inline-block;
+        margin-top: 71px;
+        margin-bottom: 71px;
+    }
+
+    article[role="pge-title-content"] {
+        margin-top: -1px;
+        margin-bottom: -1px;
+    }
+
+    .about-content p {
+        opacity: 0;
+        animation: fadeInUp 0.8s ease-out forwards;
+        animation-delay: 1.4s;
+        font-size: var(--font-size-body);
+        line-height: 1.7;
+    }
+    .about-content p:nth-child(2) { animation-delay: 1.6s; }
+
+    .genius-bar-card {
+        background-color: #fff;
+        border-radius: var(--radius-xl);
+        padding: clamp(24px, 4vw, 40px);
+        text-align: center;
+        margin-top: 3px;
+        margin-bottom: 3px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        opacity: 0;
+        animation: fadeInUp 1s ease-out forwards;
+        animation-delay: 1.8s;
+    }
+
+    .genius-bar-title {
+        font-size: var(--font-size-h2);
+        font-weight: 700;
+        color: var(--color-text);
+        margin-bottom: clamp(16px, 2vw, 24px);
+        line-height: 1.3;
+    }
+
+    .genius-bar-btn {
+        background-color: var(--color-primary) !important;
+        color: white !important;
+        border: none !important;
+        padding: clamp(12px, 2vw, 14px) clamp(24px, 4vw, 32px) !important;
+        border-radius: 24px !important;
+        font-size: var(--font-size-body) !important;
+        font-weight: 600 !important;
+        cursor: pointer !important;
+        transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+        display: inline-block !important;
+        margin-top: clamp(16px, 2vw, 20px) !important;
+        min-width: var(--touch-target) !important;
+        min-height: var(--touch-target) !important;
+        align-items: center;
+        justify-content: center;
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+        .genius-bar-btn:hover {
+            transform: none !important;
+            box-shadow: none !important;
+        }
+        .genius-bar-btn:active {
+            transform: scale(0.96) !important;
+        }
+    }
+
+    @media (hover: hover) {
+        .genius-bar-btn:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 4px 12px rgba(0, 166, 255, 0.3) !important;
+        }
+    }
+
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        padding: 20px;
+    }
+
+    .modal-overlay.show {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .modal-content {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-radius: var(--radius-xl);
+        padding: clamp(24px, 4vw, 32px);
+        max-width: 400px;
+        width: 100%;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        transform: scale(0.9);
+        transition: transform 0.3s ease;
+        position: relative;
+        z-index: 2001;
+    }
+
+    .modal-overlay.show .modal-content {
+        transform: scale(1);
+    }
+
+    .modal-header {
+        text-align: center;
+        margin-bottom: clamp(16px, 3vw, 24px);
+    }
+
+    .modal-title {
+        font-size: clamp(18px, 3vw, 20px);
+        font-weight: 700;
+        color: var(--color-text);
+        margin-bottom: 8px;
+    }
+
+    .modal-subtitle {
+        font-size: var(--font-size-small);
+        color: #666;
+    }
+
+    .modal-body {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(12px, 2vw, 16px);
+        margin-bottom: clamp(16px, 3vw, 24px);
+    }
+
+    .contact-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: clamp(10px, 2vw, 12px);
+        background-color: #f8f9fa;
+        border-radius: 12px;
+        min-height: var(--touch-target);
+    }
+
+    .contact-item i {
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--color-primary);
+        color: white;
+        border-radius: 50%;
+        font-size: 12px;
+        margin-top: 2px;
+        flex-shrink: 0;
+    }
+
+    .contact-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .contact-label {
+        font-size: 12px;
+        color: #666;
+        margin-bottom: 2px;
+    }
+
+    .contact-value {
+        font-size: var(--font-size-small);
+        color: var(--color-text);
+        font-weight: 500;
+        word-break: break-all;
+    }
+
+    .modal-footer {
+        text-align: center;
+    }
+
+    .modal-close {
+        background-color: #f5f5f5;
+        color: var(--color-text);
+        border: none;
+        padding: clamp(10px, 2vw, 12px) clamp(20px, 4vw, 24px);
+        border-radius: 20px;
+        font-size: var(--font-size-small);
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        min-height: var(--touch-target);
+        min-width: var(--touch-target);
+    }
+
+    @media (hover: hover) {
+        .modal-close:hover {
+            background-color: #e0e0e0;
+        }
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+        .modal-close:active {
+            background-color: #e0e0e0;
+            transform: scale(0.96);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .container {
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+    }
+</style>
+
+<body>
+    <!-- 导航按钮 -->
+    <a href="/" class="nav-btn nav-btn-left" title="返回扉页" id="nav-btn-left"></a>
+    <a href="/blog/index" class="nav-btn nav-btn-right" title="前往博客页面" id="nav-btn-right"></a>
+
+    <!-- header -->
+    <div th:replace="site/header::header"></div>
+
+    <!-- main content -->
+    <div id="main-content">
+        <main role="main-inner-wrapper" class="container">
+            <div class="row">
+                <section class="col-xs-12 col-sm-6 col-md-6 col-lg-6 ">
+                    <article role="pge-title-content">
+                        <header>
+                            <h2 class="hello-title"><span>你</span><span>好</span><span>！</span> <span>我是</span><span class="alvin-subtitle">Alvin</span><span>.</span></h2>
+                        </header>
+                        <p class="genius-description">探索者，实践者，现在的Apple Baby，未来的 Genius.</p>
+                        <p class="code-purpose">const purpose = "Building bridges between humans and technology";</p>
+                    </article>
+                </section>
+
+                <section class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+                    <article class="about-content">
+                        <p>我目前是一名软件工程专业的学生，但我对科技的热爱远不止于代码。我更倾向于将自己定义为一个"技术与人之间的桥梁"。</p>
+                        <p>在我的博客里，你会看到我对前沿技术的拆解、对系统底层逻辑的钻研，以及我对如何通过卓越的服务提升用户体验的思考。</p>
+                    </article>
+                </section>
+
+                <div class="clearfix"></div>
+
+
+
+                <!-- Genius Bar 服务卡片 -->
+                <div class="col-xs-12 col-sm-10 col-md-8 col-lg-6 col-sm-offset-1 col-md-offset-2 col-lg-offset-3">
+                    <div class="genius-bar-card">
+                        <h3 class="genius-bar-title">有技术难题？或者想聊聊摄影？</h3>
+                        <button class="genius-bar-btn" onclick="openSupportModal()">获取支持 (Get Support)</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 支持对话框 -->
+    <div class="modal-overlay" id="support-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">联系 Alvin</h4>
+                <p class="modal-subtitle">选择您喜欢的联系方式</p>
+            </div>
+            <div class="modal-body">
+                <div class="contact-item">
+                    <i class="fa fa-github"></i>
+                    <div class="contact-info">
+                        <div class="contact-label">GitHub</div>
+                        <div class="contact-value">github.com/alvin</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fa fa-envelope"></i>
+                    <div class="contact-info">
+                        <div class="contact-label">邮箱</div>
+                        <div class="contact-value">a2580178175@outlook.com</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fa fa-comment"></i>
+                    <div class="contact-info">
+                        <div class="contact-label">留言</div>
+                        <div class="contact-value" style="margin-top: 8px;">
+                            <input type="text" id="message-input" placeholder="告诉我您的想法...." style="width: 100%; padding: 8px 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px;" />
+                            <button onclick="submitMessage()" style="margin-top: 8px; background-color: #00A6FF; color: white; border: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; cursor: pointer;">提交</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-close" onclick="closeSupportModal()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- footer之前添加支持对话框的JavaScript代码 -->
+    <script>
+        // 立即定义函数，确保在button点击之前函数已经存在
+        window.openSupportModal = function() {
+            var modal = document.getElementById('support-modal');
+            if (modal) {
+                modal.classList.add('show');
+            }
+        };
+
+        window.closeSupportModal = function() {
+            var modal = document.getElementById('support-modal');
+            if (modal) {
+                modal.classList.remove('show');
+            }
+        };
+
+        // 提交留言
+        window.submitMessage = function() {
+            var messageInput = document.getElementById('message-input');
+            if (!messageInput) return;
+            
+            var message = messageInput.value;
+            if (!message || message.trim() === '') {
+                alert('请输入留言内容');
+                return;
+            }
+            
+            // 发送POST请求到后端接口
+            fetch('/api/message', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: 'message=' + encodeURIComponent(message)
+            })
+            .then(function(response) { return response.json(); })
+            .then(function(data) {
+                if (data.success) {
+                    alert('留言已提交，感谢您的反馈！');
+                    messageInput.value = '';
+                } else {
+                    alert('提交失败：' + (data.msg || '未知错误'));
+                }
+            })
+            .catch(function(error) {
+                console.error('提交留言时出错:', error);
+                alert('提交失败，请稍后重试');
+            });
+        };
+
+        // 点击对话框外部关闭
+        document.addEventListener('click', function(e) {
+            var modal = document.getElementById('support-modal');
+            if (modal && e.target === modal) {
+                window.closeSupportModal();
+            }
+        });
+    </script>
+
+    <!-- footer -->
+    <div th:replace="site/footer::footer(${commons.site_title()},${commons.site_record()},${commons.site_url()})"></div>
+</body>
+</html>
